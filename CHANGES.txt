@@ -1,0 +1,74 @@
+1.0b1 (2019-03-25)
+------------------
+
+Breacking Changes:
+
+- refactor utils.get_maximum_overview_level to get rasterio dataset 
+as input and reduce the number of dataset opennings (#61)
+
+
+1.0b0 (2019-03-15)
+------------------
+- add more logging and `--quiet` option (#46)
+- add `--overview-blocksize` to set overview's internal tile size (#60)
+
+Bug fixes:
+
+- copy tags and description from input to output (#19)
+- copy input mask band to output mask
+
+Breacking Changes:
+
+- rio cogeo now has subcommands: 'create' and 'validate' (#6).
+- internal mask creation is now optional (--add-mask).
+- internal nodata or alpha channel can be forwarded to the output dataset.
+- removed default overview blocksize to be equal to the raw data blocksize (#60)
+
+1.0dev10 (2019-02-12)
+---------------------
+- allow non integer nodata value (#51)
+- fix GDAL blocksize options casting for overview calculation (#50)
+
+1.0dev9 (2019-02-11)
+--------------------
+- Renamed "ycbcr" profile's name to "jpeg" to reflect the compression name.
+  "ycbcr" profile will raise a "DeprecationWarning" (#44)
+- "webp" profile has been added to COG profiles. Exploitation of this new
+  compression mode will require GDAL 2.4 (#27)
+- Rio-cogeo can calculate the overview level based on the internal tile size
+  and the dataset width/height (#37)
+
+1.0dev8 (2018-10-02)
+--------------------
+- write tags in output file (#31)
+- add bilinear, cubic spline, lanczos resampling modes for overviews
+
+1.0dev7 (2018-09-12)
+--------------------
+- add resampling option for overviews (#28)
+
+1.0dev6 (2018-08-23)
+--------------------
+- Remove unnecessary compression for in-memory step (reduce runtime and memory usage) (#25)
+
+1.0dev4 (2018-07-16)
+--------------------
+- rasterio 1.0
+
+1.0dev3 (2018-07-05)
+--------------------
+- remove default bidx in cli (#17)
+
+1.0dev2 (2018-06-28)
+--------------------
+- Add ZSTD compressed COG profile (#14)
+- Fix warnings for useless boundless=True option (#13)
+- add BIGTIFF=IF_SAFER to COG profile (if BIGTIFF not set otherwise in the env)
+
+**Breacking Changes**
+
+- replace "BAND" by "PIXEL" interleave in PACKBITS profile (#16)
+
+1.0dev1(2018-16-13)
+-------------------
+- Initial release. Requires Rasterio >= 1.0b1.
